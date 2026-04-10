@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sujeito, Agente e Voz Verbal — Aula Completa</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #181b24;
+  --bg3: #1e2230;
+  --bg4: #242840;
+  --text: #e8eaf0;
+  --muted: #8890a8;
+  --blue: #4a90e2;
+  --blue-light: #7ab3f0;
+  --blue-dim: rgba(74,144,226,0.12);
+  --green: #48bb78;
+  --green-dim: rgba(72,187,120,0.12);
+  --orange: #ed8936;
+  --orange-dim: rgba(237,137,54,0.12);
+  --red: #fc5c7d;
+  --red-dim: rgba(252,92,125,0.1);
+  --purple: #9f7aea;
+  --purple-dim: rgba(159,122,234,0.12);
+  --yellow: #ecc94b;
+  --yellow-dim: rgba(236,201,75,0.1);
+  --teal: #38b2ac;
+  --teal-dim: rgba(56,178,172,0.12);
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.75;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,17,23,0.96);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 1.5rem;
+  overflow-x:auto;gap:0;backdrop-filter:blur(10px);
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+.nav-logo{
+  color:var(--blue-light);font-size:12px;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding-right:1.2rem;margin-right:0.5rem;
+  border-right:1px solid var(--border2);white-space:nowrap;flex-shrink:0;
+}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:12px;
+  font-weight:500;letter-spacing:0.04em;white-space:nowrap;
+  padding:14px 14px;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+nav a:hover{color:var(--blue-light);border-bottom-color:var(--blue)}
+
+/* HERO */
+.hero{
+  min-height:80vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:4rem 2rem;
+  background:radial-gradient(ellipse at 30% 50%,rgba(74,144,226,0.07) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 50%,rgba(159,122,234,0.05) 0%,transparent 60%);
+}
+.hero-tag{
+  display:inline-block;background:var(--blue-dim);
+  border:1px solid rgba(74,144,226,0.3);border-radius:20px;
+  color:var(--blue-light);font-size:11px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;padding:5px 14px;margin-bottom:2rem;
+}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;
+  line-height:1.1;margin-bottom:1.2rem;letter-spacing:-0.02em;
+}
+.hero h1 em{font-style:normal;color:var(--blue-light);}
+.hero h1 strong{font-weight:800;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:var(--muted);max-width:540px;font-size:1rem;margin-bottom:3rem;}
+.topics-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;max-width:760px;width:100%;
+}
+.topic-chip{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:10px;padding:1rem;text-align:left;
+  font-size:12px;font-weight:600;letter-spacing:0.04em;
+  transition:border-color .2s;
+}
+.topic-chip span{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:0;}
+
+/* SECTIONS */
+section{
+  max-width:920px;margin:0 auto;
+  padding:5rem 2rem;border-bottom:1px solid var(--border);
+}
+.sec-tag{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:3px 10px;border-radius:4px;margin-bottom:1.2rem;
+}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:0.4rem;letter-spacing:-0.01em;}
+.sec-line{height:2px;border-radius:2px;margin-bottom:2.5rem;}
+h3{font-size:1.2rem;font-weight:700;margin:2.5rem 0 1rem;color:var(--text);}
+p{margin-bottom:1.1rem;}
+
+/* CARDS */
+.card{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;padding:1.5rem 1.8rem;margin:1.5rem 0;
+}
+.card-title{
+  font-size:10px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:1rem;
+}
+.extra{
+  border-radius:10px;padding:1.2rem 1.5rem;margin:2rem 0;
+  background:rgba(236,201,75,0.06);border:1px solid rgba(236,201,75,0.2);
+}
+.extra-tag{
+  display:inline-block;background:rgba(236,201,75,0.15);color:var(--yellow);
+  border-radius:4px;font-size:10px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;margin-bottom:0.7rem;
+}
+.highlight{
+  border-left:3px solid;padding:1rem 1.4rem;
+  border-radius:0 10px 10px 0;margin:1.5rem 0;
+}
+
+/* SENTENCE DIAGRAMS */
+.sent-box{
+  background:var(--bg3);border-radius:12px;padding:1.5rem;
+  margin:1.2rem 0;font-size:1.05rem;
+}
+.sent-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:1rem;}
+.word{
+  display:inline-flex;flex-direction:column;align-items:center;
+  padding:6px 12px 2px;border-radius:8px;font-weight:600;
+  border:1.5px solid;font-size:0.95rem;position:relative;
+  line-height:1.4;
+}
+.word-label{
+  font-size:9px;font-weight:700;letter-spacing:0.08em;
+  text-transform:uppercase;opacity:0.8;margin-top:2px;
+  display:block;
+}
+.conn{color:var(--muted);font-size:0.85rem;padding:0 2px;}
+
+/* Colors for word tokens */
+.w-subj{background:rgba(74,144,226,0.15);border-color:rgba(74,144,226,0.5);color:var(--blue-light);}
+.w-verb{background:rgba(72,187,120,0.15);border-color:rgba(72,187,120,0.5);color:var(--green);}
+.w-obj{background:rgba(237,137,54,0.15);border-color:rgba(237,137,54,0.5);color:var(--orange);}
+.w-agent{background:rgba(159,122,234,0.15);border-color:rgba(159,122,234,0.5);color:var(--purple);}
+.w-neu{background:rgba(255,255,255,0.05);border-color:var(--border2);color:var(--muted);}
+.w-se{background:rgba(252,92,125,0.15);border-color:rgba(252,92,125,0.5);color:var(--red);}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:1rem 0;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.leg-dot{width:10px;height:10px;border-radius:3px;}
+
+/* COMPARISON GRID */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;}
+@media(max-width:600px){.cmp{grid-template-columns:1fr;}}
+.cmp-col{border-radius:12px;padding:1.5rem;border:1px solid;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;}
+@media(max-width:640px){.two{grid-template-columns:1fr;}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:1.5rem 0;}
+@media(max-width:680px){.three{grid-template-columns:1fr;}}
+
+/* TYPE CARDS */
+.type-card{
+  background:var(--bg2);border-radius:14px;padding:1.5rem;
+  border-top:3px solid;margin-bottom:1.5rem;
+}
+
+/* TRANSFORM ANIMATION */
+.transform-box{
+  background:var(--bg3);border-radius:14px;padding:2rem;margin:2rem 0;
+  border:1px solid var(--border2);
+}
+.transform-steps{display:flex;flex-direction:column;gap:0.8rem;}
+.step-row{display:flex;align-items:flex-start;gap:1rem;}
+.step-num{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:var(--blue-dim);border:1px solid var(--blue);
+  color:var(--blue-light);font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.step-body{flex:1;}
+.step-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.step-content{font-size:0.95rem;}
+
+/* ARROW */
+.arrow-down{
+  text-align:center;font-size:1.5rem;color:var(--muted);margin:0.5rem 0;
+}
+
+/* QUIZ */
+.quiz{
+  background:var(--bg2);border:2px dashed rgba(74,144,226,0.3);
+  border-radius:14px;padding:1.8rem;margin:2.5rem 0;
+}
+.quiz h4{
+  font-size:12px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--blue-light);margin-bottom:1.2rem;
+}
+.q-item{
+  background:var(--bg3);border-radius:8px;padding:1rem 1.2rem;
+  margin-bottom:0.8rem;font-size:0.9rem;
+  border-left:3px solid var(--blue);
+}
+.q-item em{color:var(--orange);font-style:normal;font-weight:600;}
+
+/* FORMULA BOX */
+.formula{
+  background:var(--bg4);border-radius:12px;padding:1.4rem 1.8rem;
+  margin:1.5rem 0;border:1px solid var(--border2);font-family:'SF Mono',Consolas,monospace;
+  font-size:0.95rem;line-height:2;
+}
+.formula strong{color:var(--green);}
+.formula em{color:var(--orange);font-style:normal;}
+.formula .arrow{color:var(--muted);}
+
+/* BADGE */
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:0.05em;
+  text-transform:uppercase;
+}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;}
+.revealed{opacity:1;transform:none;}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:3rem 2rem;color:var(--muted);
+  font-size:12px;border-top:1px solid var(--border);
+}
+
+/* INTERACTIVE TRANSFORMER */
+#transformer{background:var(--bg3);border-radius:14px;padding:2rem;margin:2rem 0;border:1px solid var(--border2);}
+.btn-group{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.5rem;}
+.vbtn{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:8px;
+  color:var(--muted);font-size:13px;font-weight:600;padding:8px 18px;
+  cursor:pointer;transition:all .2s;letter-spacing:0.02em;
+}
+.vbtn:hover{border-color:var(--blue);color:var(--blue-light);}
+.vbtn.active{background:var(--blue-dim);border-color:var(--blue);color:var(--blue-light);}
+#trans-output{min-height:120px;}
+
+/* SVG diagrams inline */
+.svg-wrap{margin:1.5rem 0;overflow:hidden;border-radius:12px;background:var(--bg3);padding:1rem;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Gramática · 2º EM</span>
+  <a href="#sujeito">Sujeito</a>
+  <a href="#simples">Simples</a>
+  <a href="#composto">Composto</a>
+  <a href="#oculto">Oculto</a>
+  <a href="#indet">Indeterminado</a>
+  <a href="#semsujeito">Sem Sujeito</a>
+  <a href="#voz">Voz Verbal</a>
+  <a href="#ativa">Ativa</a>
+  <a href="#analitica">Passiva Analítica</a>
+  <a href="#sintetica">Passiva Sintética</a>
+  <a href="#agente">Agente</a>
+  <a href="#transformacao">Transformação</a>
+  <a href="#exercicios">Exercícios</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">📚 Morfossintaxe — 2º Ano do Ensino Médio</div>
+  <h1>Sujeito, <em>Voz</em> e<br><strong>Agente</strong></h1>
+  <p class="hero-sub">Uma aula completa e visual sobre os tipos de sujeito, a voz verbal ativa e passiva — e como transformar uma frase em outra sem perder o sentido.</p>
+  <div class="topics-grid">
+    <div class="topic-chip" style="border-top:2px solid var(--blue);">Tipos de Sujeito<span>Simples, composto, oculto, indeterminado e oração sem sujeito</span></div>
+    <div class="topic-chip" style="border-top:2px solid var(--green);">Voz Ativa<span>Sujeito = agente da ação</span></div>
+    <div class="topic-chip" style="border-top:2px solid var(--orange);">Passiva Analítica<span>SER + particípio</span></div>
+    <div class="topic-chip" style="border-top:2px solid var(--red);">Passiva Sintética<span>Verbo + SE</span></div>
+    <div class="topic-chip" style="border-top:2px solid var(--purple);">Agente da Passiva<span>Quem pratica a ação na passiva</span></div>
+  </div>
+</div>
+
+<!-- ==================== PARTE 0: O QUE É SUJEITO ==================== -->
+<section id="sujeito">
+  <span class="sec-tag reveal" style="background:var(--blue-dim);color:var(--blue-light);">Fundamento Essencial</span>
+  <h2 class="reveal">O que é o <span style="color:var(--blue-light);">Sujeito</span>?</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--blue),transparent);"></div>
+
+  <p class="reveal">Antes de classificar qualquer coisa, você precisa saber <strong>o que é o sujeito</strong>. Sem isso, nada faz sentido.</p>
+
+  <div class="highlight reveal" style="border-color:var(--blue);background:var(--blue-dim);">
+    <p style="font-size:1.05rem;margin:0;"><strong>Sujeito é o termo da oração sobre o qual o predicado diz algo.</strong> É o "de quem" ou "do que" a frase fala. Em orações com verbo de ação, o sujeito normalmente é quem pratica ou sofre a ação.</p>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — não citado, para melhor compreensão</div>
+    <h3 style="margin:0.5rem 0 0.8rem;color:var(--yellow);">Como encontrar o sujeito? A técnica infalível!</h3>
+    <p>Faça a seguinte pergunta ao verbo: <strong>"Quem fez isso?"</strong> ou <strong>"O que/quem é isso?"</strong> A resposta é o sujeito.</p>
+    <div class="sent-box reveal">
+      <p style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem;">Exemplo</p>
+      <p style="font-size:1.05rem;margin-bottom:0.5rem;"><em style="color:var(--text);">"O gato comeu o peixe."</em></p>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:0;">→ Pergunta: Quem comeu? <strong style="color:var(--blue-light);">O gato.</strong> → Sujeito = "O gato"</p>
+    </div>
+    <p style="margin:0;">⚠️ Cuidado: sujeito <strong>não é necessariamente</strong> o que vem antes do verbo — ele pode estar em qualquer posição na frase!</p>
+  </div>
+
+  <!-- Visual: anatomy of sentence -->
+  <h3 class="reveal">Anatomia básica da oração</h3>
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 160" role="img">
+      <title>Anatomia básica da oração com sujeito e predicado</title>
+      <desc>Diagrama mostrando a divisão de uma frase em sujeito e predicado</desc>
+      <!-- Sujeito block -->
+      <rect x="20" y="30" width="270" height="70" rx="12" fill="rgba(74,144,226,0.15)" stroke="rgba(74,144,226,0.5)" stroke-width="1.5"/>
+      <text x="155" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="18" font-weight="700" fill="#7ab3f0">A menina esperta</text>
+      <text x="155" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#4a90e2">SUJEITO</text>
+      <!-- Arrow -->
+      <text x="308" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="22" fill="rgba(255,255,255,0.2)">|</text>
+      <!-- Predicado block -->
+      <rect x="320" y="30" width="340" height="70" rx="12" fill="rgba(72,187,120,0.1)" stroke="rgba(72,187,120,0.4)" stroke-width="1.5"/>
+      <text x="490" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="18" font-weight="700" fill="#68d391">leu o livro todo</text>
+      <text x="490" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#48bb78">PREDICADO</text>
+      <!-- Label below -->
+      <text x="340" y="130" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">Oração = Sujeito + Predicado (o predicado diz algo sobre o sujeito)</text>
+    </svg>
+  </div>
+
+  <div class="legend reveal">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--blue);"></div>Sujeito</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green);"></div>Predicado</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--orange);"></div>Objeto (complemento verbal)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--purple);"></div>Agente da passiva</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red);"></div>Partícula "se"</div>
+  </div>
+
+  <p class="reveal">O sujeito possui <strong>núcleo</strong> — a palavra principal, geralmente um substantivo ou pronome. Pode ter termos ligados a ele (artigos, adjetivos, etc.), mas o núcleo é o essencial.</p>
+</section>
+
+<!-- ==================== SUJEITO SIMPLES ==================== -->
+<section id="simples">
+  <span class="sec-tag reveal" style="background:var(--blue-dim);color:var(--blue-light);">Tipo 1</span>
+  <h2 class="reveal" style="color:var(--blue-light);">Sujeito Simples</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--blue),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--blue);background:var(--blue-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> O sujeito simples possui <strong>um único núcleo</strong>. Pode ter várias palavras ao redor desse núcleo (artigos, adjetivos, locuções), mas só existe <em>um</em> núcleo.</p>
+  </div>
+
+  <p class="reveal">Não confunda "simples" com "curto"! Um sujeito com muitas palavras ainda pode ser simples se tiver um só núcleo.</p>
+
+  <!-- Exemplos -->
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--blue-light);">Exemplo 1 — sujeito curto</p>
+    <div class="sent-row">
+      <div class="word w-subj">Carlos<span class="word-label">Sujeito (núcleo)</span></div>
+      <span class="conn"></span>
+      <div class="word w-verb">chegou<span class="word-label">Verbo</span></div>
+      <div class="word w-neu">tarde<span class="word-label">Adj.adv.</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ Núcleo do sujeito: <strong style="color:var(--blue-light);">Carlos</strong> — sujeito simples.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--blue-light);">Exemplo 2 — sujeito longo, mas ainda simples</p>
+    <div class="sent-row">
+      <div class="word w-subj">A menina de olhos verdes que mora aqui<span class="word-label">Sujeito (1 núcleo: menina)</span></div>
+      <span class="conn"></span>
+      <div class="word w-verb">saiu<span class="word-label">Verbo</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ Muitas palavras, mas o núcleo é só <strong style="color:var(--blue-light);">menina</strong> — continua sendo sujeito simples!</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--blue-light);">Exemplo 3 — sujeito com pronome</p>
+    <div class="sent-row">
+      <div class="word w-subj">Ela<span class="word-label">Sujeito (pronome)</span></div>
+      <span class="conn"></span>
+      <div class="word w-verb">não sabe<span class="word-label">Verbo</span></div>
+      <div class="word w-neu">nada<span class="word-label">OD</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ Núcleo: <strong style="color:var(--blue-light);">Ela</strong> (pronome pessoal) — sujeito simples.</p>
+  </div>
+</section>
+
+<!-- ==================== SUJEITO COMPOSTO ==================== -->
+<section id="composto">
+  <span class="sec-tag reveal" style="background:rgba(72,187,120,0.12);color:var(--green);">Tipo 2</span>
+  <h2 class="reveal" style="color:var(--green);">Sujeito Composto</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--green),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--green);background:var(--green-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> O sujeito composto possui <strong>dois ou mais núcleos</strong>. Os núcleos normalmente são ligados por conjunção (e, nem, ou…) ou por vírgulas.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--green);">Exemplo 1</p>
+    <div class="sent-row">
+      <div class="word w-subj">João<span class="word-label">Núcleo 1</span></div>
+      <div class="word w-neu">e<span class="word-label">Conj.</span></div>
+      <div class="word w-subj">Maria<span class="word-label">Núcleo 2</span></div>
+      <span class="conn"></span>
+      <div class="word w-verb">viajaram<span class="word-label">Verbo (plural)</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ Dois núcleos: <strong style="color:var(--green);">João</strong> e <strong style="color:var(--green);">Maria</strong>. Verbo vai para o plural. Sujeito composto.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--green);">Exemplo 2 — três núcleos</p>
+    <div class="sent-row">
+      <div class="word w-subj">O vento<span class="word-label">Núcleo 1</span></div>
+      <span class="conn">,</span>
+      <div class="word w-subj">a chuva<span class="word-label">Núcleo 2</span></div>
+      <div class="word w-neu">e<span class="word-label">Conj.</span></div>
+      <div class="word w-subj">o frio<span class="word-label">Núcleo 3</span></div>
+      <div class="word w-verb">chegaram<span class="word-label">Verbo</span></div>
+      <div class="word w-neu">juntos<span class="word-label">Adj.adv.</span></div>
+    </div>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — concordância com sujeito composto</div>
+    <p><strong>Regra geral:</strong> verbo vai para o plural quando o sujeito é composto. Mas há exceção: se o sujeito composto vem <em>depois</em> do verbo, o verbo pode ficar no singular concordando com o núcleo mais próximo.</p>
+    <div class="cmp" style="margin-top:1rem;">
+      <div style="background:var(--green-dim);border:1px solid rgba(72,187,120,0.3);border-radius:10px;padding:1rem;">
+        <p style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">✓ Sujeito antes do verbo</p>
+        <p style="font-size:0.95rem;margin:0;">"João e Maria <strong>chegaram</strong>." → plural</p>
+      </div>
+      <div style="background:var(--yellow-dim);border:1px solid rgba(236,201,75,0.3);border-radius:10px;padding:1rem;">
+        <p style="font-size:11px;color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">⚡ Sujeito depois do verbo</p>
+        <p style="font-size:0.95rem;margin:0;">"<strong>Chegou</strong> João e Maria." → singular (aceito)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUJEITO OCULTO ==================== -->
+<section id="oculto">
+  <span class="sec-tag reveal" style="background:var(--orange-dim);color:var(--orange);">Tipo 3</span>
+  <h2 class="reveal" style="color:var(--orange);">Sujeito Oculto (Elíptico ou Desinencial)</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--orange),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--orange);background:var(--orange-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> O sujeito <em>existe</em>, mas não aparece escrito na frase — está <strong>subentendido</strong> pela desinência (terminação) do verbo ou pelo contexto. Por isso também se chama <em>elíptico</em> (do grego: omitido) ou <em>desinencial</em> (identificado pela desinência).</p>
+  </div>
+
+  <p class="reveal">Em português, as <strong>terminações dos verbos</strong> indicam a pessoa (eu, tu, ele, nós…). Por isso, podemos omitir o pronome e ainda entender quem pratica a ação.</p>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 1</p>
+    <div class="sent-row">
+      <div class="word w-neu" style="opacity:0.4;border-style:dashed;">(Eu)<span class="word-label">Sujeito oculto</span></div>
+      <div class="word w-verb">Gosto<span class="word-label">Verbo (1ª p. sg.)</span></div>
+      <div class="word w-neu">de música.<span class="word-label">Compl.</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ A terminação <strong style="color:var(--orange);">-o</strong> em "gost<strong>o</strong>" indica 1ª pessoa do singular = <em>eu</em>. Sujeito oculto: <strong style="color:var(--orange);">eu</strong>.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 2 — identificado pelo contexto</p>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:0.8rem;">"Maria entrou na sala. <strong style="color:var(--text);">Sorriu para todos e sentou.</strong>"</p>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "Sorriu" e "sentou" têm sujeito oculto = <strong style="color:var(--orange);">Maria</strong>, recuperado pelo contexto da frase anterior.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 3 — 2ª pessoa</p>
+    <div class="sent-row">
+      <div class="word w-neu" style="opacity:0.4;border-style:dashed;">(Você/Tu)<span class="word-label">Sujeito oculto</span></div>
+      <div class="word w-verb">Venha<span class="word-label">Verbo (imperat.)</span></div>
+      <div class="word w-neu">cá!<span class="word-label">Adj.adv.</span></div>
+    </div>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — como diferenciar sujeito oculto do indeterminado?</div>
+    <p>A diferença é simples: no <strong>sujeito oculto</strong>, você consegue identificar <em>quem</em> é o sujeito (pela terminação do verbo ou pelo contexto). No <strong>sujeito indeterminado</strong>, você <em>não consegue</em> — e isso é intencional.</p>
+    <p style="margin:0;">"<strong>Comemos</strong> pizza." → sujeito oculto = nós (dá pra saber).<br>"<strong>Comeram</strong> tudo." → sujeito indeterminado (quem? não sabemos nem queremos saber).</p>
+  </div>
+</section>
+
+<!-- ==================== SUJEITO INDETERMINADO ==================== -->
+<section id="indet">
+  <span class="sec-tag reveal" style="background:var(--purple-dim);color:var(--purple);">Tipo 4</span>
+  <h2 class="reveal" style="color:var(--purple);">Sujeito Indeterminado</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--purple),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--purple);background:var(--purple-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> O sujeito existe, mas <strong>não é possível identificar quem é</strong> — e essa indefinição é proposital. O falante não quer ou não pode especificar o agente da ação.</p>
+  </div>
+
+  <p class="reveal">O sujeito indeterminado ocorre em dois casos principais:</p>
+
+  <div class="type-card reveal" style="border-color:var(--purple);">
+    <div class="card-title" style="color:var(--purple);">Caso 1 — Verbo na 3ª pessoa do plural sem sujeito expresso</div>
+    <div class="sent-box" style="background:var(--bg2);">
+      <div class="sent-row">
+        <div class="word w-verb">Roubaram<span class="word-label">3ª p. plural</span></div>
+        <div class="word w-neu">meu celular.<span class="word-label">OD</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);">→ Quem roubou? Não sei, não posso ou não quero dizer. Sujeito indeterminado.</p>
+    <div class="sent-box" style="background:var(--bg2);">
+      <div class="sent-row">
+        <div class="word w-verb">Disseram<span class="word-label">3ª p. plural</span></div>
+        <div class="word w-neu">que vai chover.<span class="word-label">Obj.</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "Disseram" sem sujeito anterior — indeterminado (= "as pessoas", "todo mundo").</p>
+  </div>
+
+  <div class="type-card reveal" style="border-color:var(--purple);">
+    <div class="card-title" style="color:var(--purple);">Caso 2 — Verbo na 3ª pessoa do singular + SE (índice de indeterminação do sujeito)</div>
+    <div class="sent-box" style="background:var(--bg2);">
+      <div class="sent-row">
+        <div class="word w-verb">Precisa<span class="word-label">3ª p. sing.</span></div>
+        <div class="word w-se">-se<span class="word-label">Índice indet.</span></div>
+        <div class="word w-neu">de funcionários.<span class="word-label">Comp. verbal</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);">→ O verbo é intransitivo ou transitivo indireto. O "se" indetermina o sujeito.</p>
+    <div class="sent-box" style="background:var(--bg2);">
+      <div class="sent-row">
+        <div class="word w-verb">Vive<span class="word-label">3ª p. sing.</span></div>
+        <div class="word w-se">-se<span class="word-label">Índice indet.</span></div>
+        <div class="word w-neu">bem aqui.<span class="word-label">Adj.adv.</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ Quem vive bem? Qualquer pessoa. Sujeito propositalmente vago.</p>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — o "SE" tem três funções diferentes!</div>
+    <p>O pronome "se" é um dos mais ambíguos da língua portuguesa. Preste atenção:</p>
+    <div class="three" style="margin-top:1rem;">
+      <div class="card" style="border-top:2px solid var(--purple);">
+        <div class="card-title" style="color:var(--purple);">1. Índice de indeterminação</div>
+        <p style="font-size:0.88rem;margin:0;">"Vive<strong>-se</strong> bem." → sujeito indeterminado. Verbo intransitivo ou transitivo indireto.</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red);">
+        <div class="card-title" style="color:var(--red);">2. Partícula apassivadora</div>
+        <p style="font-size:0.88rem;margin:0;">"Vende<strong>-se</strong> casa." → passiva sintética. Verbo transitivo direto.</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--green);">
+        <div class="card-title" style="color:var(--green);">3. Pronome reflexivo</div>
+        <p style="font-size:0.88rem;margin:0;">"Ele <strong>se</strong> machucou." → reflexivo (a ação recai sobre o sujeito).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ORAÇÃO SEM SUJEITO ==================== -->
+<section id="semsujeito">
+  <span class="sec-tag reveal" style="background:var(--red-dim);color:var(--red);">Tipo 5</span>
+  <h2 class="reveal" style="color:var(--red);">Oração Sem Sujeito</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--red),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--red);background:var(--red-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> Algumas orações <strong>simplesmente não têm sujeito</strong>. Não é que esteja oculto ou indeterminado — é que a estrutura da frase não prevê sujeito. Isso acontece com verbos <em>impessoais</em>.</p>
+  </div>
+
+  <p class="reveal">Os verbos impessoais são usados sem sujeito gramatical porque se referem a fenômenos que não precisam de "quem faça":</p>
+
+  <div class="three reveal">
+    <div class="type-card" style="border-color:var(--red);">
+      <div class="card-title" style="color:var(--red);">Fenômenos naturais</div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">Choveu<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">muito.<span class="word-label">Adj.adv.</span></div>
+      </div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">Nevou<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">ontem.<span class="word-label">Adj.adv.</span></div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0;">Ventou, trovejou, amanheceu…</p>
+    </div>
+    <div class="type-card" style="border-color:var(--red);">
+      <div class="card-title" style="color:var(--red);">Verbo "haver" = existir</div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">Há<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">muitos problemas.<span class="word-label">OD</span></div>
+      </div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">Havia<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">muita gente.<span class="word-label">OD</span></div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0;">⚠️ "Há/Havia" no sentido de existência → sempre singular!</p>
+    </div>
+    <div class="type-card" style="border-color:var(--red);">
+      <div class="card-title" style="color:var(--red);">Verbo "fazer" e "ser" — tempo</div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">Faz<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">dois anos<span class="word-label">Obj.</span></div>
+      </div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <div class="word w-verb" style="margin-bottom:6px;">É<span class="word-label">Verbo impessoal</span></div>
+        <div class="word w-neu">tarde.<span class="word-label">Predicativo</span></div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0;">"Faz frio", "Faz tempo que…", "É cedo"…</p>
+    </div>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — cuidado com "existir" e "ter" (coloquial)</div>
+    <p>Na linguagem coloquial, usamos "ter" no lugar de "haver" para existência: "Tem muita gente aqui." Na norma culta, o correto é "Há muita gente aqui." Esse "tem" impessoal é muito comum no português brasileiro e aparece em provas justamente para testar se você sabe que não concorda com o "sujeito" (que não existe).</p>
+  </div>
+
+  <!-- RECAP VISUAL: todos os tipos -->
+  <h3 class="reveal">Resumo visual: os 5 tipos de sujeito</h3>
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 310" role="img">
+      <title>Resumo dos cinco tipos de sujeito</title>
+      <desc>Tabela visual mostrando os cinco tipos de sujeito com exemplos</desc>
+      <!-- Headers -->
+      <rect x="10" y="10" width="660" height="34" rx="8" fill="rgba(74,144,226,0.15)" stroke="rgba(74,144,226,0.3)" stroke-width="0.5"/>
+      <text x="120" y="31" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#7ab3f0">TIPO</text>
+      <text x="330" y="31" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#7ab3f0">CARACTERÍSTICA</text>
+      <text x="550" y="31" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#7ab3f0">EXEMPLO</text>
+      <!-- Rows -->
+      <!-- 1 -->
+      <rect x="10" y="52" width="660" height="44" rx="6" fill="rgba(74,144,226,0.07)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      <text x="120" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#7ab3f0">Simples</text>
+      <text x="330" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Um só núcleo</text>
+      <text x="550" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#c0c8e0">"O gato dormiu."</text>
+      <!-- 2 -->
+      <rect x="10" y="100" width="660" height="44" rx="6" fill="rgba(72,187,120,0.07)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      <text x="120" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#68d391">Composto</text>
+      <text x="330" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Dois ou mais núcleos</text>
+      <text x="550" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#c0c8e0">"João e Maria viajaram."</text>
+      <!-- 3 -->
+      <rect x="10" y="148" width="660" height="44" rx="6" fill="rgba(237,137,54,0.07)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      <text x="120" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#f6ad55">Oculto / Elíptico</text>
+      <text x="330" y="162" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Existe, mas não aparece —</text>
+      <text x="330" y="178" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">identificado pela desinência</text>
+      <text x="550" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#c0c8e0">"Gosto de fruta." (= eu)</text>
+      <!-- 4 -->
+      <rect x="10" y="196" width="660" height="44" rx="6" fill="rgba(159,122,234,0.07)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      <text x="120" y="218" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#b794f4">Indeterminado</text>
+      <text x="330" y="210" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Existe, mas não é identificável</text>
+      <text x="330" y="226" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">— propositalmente vago</text>
+      <text x="550" y="218" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#c0c8e0">"Roubaram meu carro."</text>
+      <!-- 5 -->
+      <rect x="10" y="244" width="660" height="44" rx="6" fill="rgba(252,92,125,0.07)" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      <text x="120" y="266" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#fc8fa3">Inexistente</text>
+      <text x="330" y="266" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Verbos impessoais — sem sujeito</text>
+      <text x="550" y="266" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#c0c8e0">"Choveu." / "Há problemas."</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== VOZ VERBAL ==================== -->
+<section id="voz">
+  <span class="sec-tag reveal" style="background:var(--teal-dim);color:var(--teal);">Nova Seção</span>
+  <h2 class="reveal" style="color:var(--teal);">O que é Voz Verbal?</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--teal),transparent);"></div>
+
+  <p class="reveal">Agora entramos em um tema diferente, mas que se conecta ao sujeito: a <strong>voz verbal</strong>. A voz indica a <em>relação</em> entre o sujeito e a ação expressa pelo verbo.</p>
+
+  <div class="highlight reveal" style="border-color:var(--teal);background:var(--teal-dim);">
+    <p style="margin:0;font-size:1.02rem;"><strong>Pergunta central:</strong> O sujeito <em>pratica</em> a ação (é o agente) ou <em>sofre</em> a ação (é o paciente)?</p>
+  </div>
+
+  <!-- Visual: 3 voices -->
+  <div class="svg-wrap reveal" style="margin-top:2rem;">
+    <svg width="100%" viewBox="0 0 680 180" role="img">
+      <title>Os três tipos de voz verbal</title>
+      <desc>Diagrama com as três vozes: ativa, passiva e reflexiva</desc>
+      <defs>
+        <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Ativa -->
+      <rect x="20" y="30" width="190" height="110" rx="12" fill="rgba(72,187,120,0.12)" stroke="rgba(72,187,120,0.4)" stroke-width="1.5"/>
+      <text x="115" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#68d391">VOZ ATIVA</text>
+      <text x="115" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Sujeito = agente</text>
+      <text x="115" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">(pratica a ação)</text>
+      <text x="115" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#48bb78" font-style="italic">"O gato comeu o peixe."</text>
+      <!-- Passiva -->
+      <rect x="245" y="30" width="190" height="110" rx="12" fill="rgba(237,137,54,0.12)" stroke="rgba(237,137,54,0.4)" stroke-width="1.5"/>
+      <text x="340" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#f6ad55">VOZ PASSIVA</text>
+      <text x="340" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Sujeito = paciente</text>
+      <text x="340" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">(sofre a ação)</text>
+      <text x="340" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#ed8936" font-style="italic">"O peixe foi comido."</text>
+      <!-- Reflexiva -->
+      <rect x="470" y="30" width="190" height="110" rx="12" fill="rgba(159,122,234,0.12)" stroke="rgba(159,122,234,0.4)" stroke-width="1.5"/>
+      <text x="565" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#b794f4">VOZ REFLEXIVA</text>
+      <text x="565" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Sujeito = agente e paciente</text>
+      <text x="565" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">(pratica e sofre)</text>
+      <text x="565" y="122" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9f7aea" font-style="italic">"Ele se machucou."</text>
+    </svg>
+  </div>
+
+  <p class="reveal">Nesta aula, vamos focar na <strong>voz ativa</strong> e nas duas formas de voz passiva: a <em>analítica</em> e a <em>sintética</em>.</p>
+</section>
+
+<!-- ==================== VOZ ATIVA ==================== -->
+<section id="ativa">
+  <span class="sec-tag reveal" style="background:var(--green-dim);color:var(--green);">Voz 1</span>
+  <h2 class="reveal" style="color:var(--green);">Voz Ativa</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--green),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--green);background:var(--green-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> Na voz ativa, o sujeito é o <em>agente</em> — ele pratica a ação do verbo. É a construção mais natural e direta da língua portuguesa.</p>
+  </div>
+
+  <div class="formula reveal">
+    <strong>SUJEITO AGENTE</strong> <span class="arrow">→</span> <em>VERBO</em> <span class="arrow">→</span> OBJETO DIRETO (quem sofre a ação)
+  </div>
+
+  <!-- Diagrama voz ativa -->
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 150" role="img">
+      <title>Diagrama da voz ativa</title>
+      <desc>Mostra a seta da ação indo do sujeito agente para o objeto</desc>
+      <defs>
+        <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Sujeito agente -->
+      <rect x="40" y="40" width="170" height="60" rx="12" fill="rgba(72,187,120,0.2)" stroke="rgba(72,187,120,0.6)" stroke-width="2"/>
+      <text x="125" y="65" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#68d391">A polícia</text>
+      <text x="125" y="86" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#48bb78" font-weight="700" letter-spacing="0.06em">SUJEITO AGENTE</text>
+      <!-- Verbo -->
+      <rect x="265" y="55" width="150" height="40" rx="8" fill="rgba(56,178,172,0.15)" stroke="rgba(56,178,172,0.4)" stroke-width="1"/>
+      <text x="340" y="74" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="14" font-weight="600" fill="#4fd1c5">prendeu</text>
+      <!-- Arrow da ação -->
+      <line x1="210" y1="70" x2="263" y2="70" stroke="#48bb78" stroke-width="2" marker-end="url(#a5)" opacity="0.8"/>
+      <line x1="415" y1="70" x2="463" y2="70" stroke="#48bb78" stroke-width="2" marker-end="url(#a5)" opacity="0.8"/>
+      <!-- Objeto -->
+      <rect x="465" y="40" width="175" height="60" rx="12" fill="rgba(237,137,54,0.15)" stroke="rgba(237,137,54,0.5)" stroke-width="1.5"/>
+      <text x="552" y="65" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="16" font-weight="700" fill="#f6ad55">o ladrão</text>
+      <text x="552" y="86" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#ed8936" font-weight="700" letter-spacing="0.06em">OBJETO DIRETO</text>
+      <!-- Label -->
+      <text x="340" y="128" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">Ação parte do sujeito → recai sobre o objeto</text>
+    </svg>
+  </div>
+
+  <div class="three reveal">
+    <div class="sent-box">
+      <p class="card-title" style="color:var(--green);">Exemplo 1</p>
+      <div class="sent-row">
+        <div class="word w-subj">O chef<span class="word-label">Suj. agente</span></div>
+        <div class="word w-verb">preparou<span class="word-label">Verbo ativo</span></div>
+        <div class="word w-obj">o jantar<span class="word-label">OD</span></div>
+      </div>
+    </div>
+    <div class="sent-box">
+      <p class="card-title" style="color:var(--green);">Exemplo 2</p>
+      <div class="sent-row">
+        <div class="word w-subj">Os alunos<span class="word-label">Suj. agente</span></div>
+        <div class="word w-verb">fizeram<span class="word-label">Verbo ativo</span></div>
+        <div class="word w-obj">a prova<span class="word-label">OD</span></div>
+      </div>
+    </div>
+    <div class="sent-box">
+      <p class="card-title" style="color:var(--green);">Exemplo 3</p>
+      <div class="sent-row">
+        <div class="word w-subj">O vento<span class="word-label">Suj. agente</span></div>
+        <div class="word w-verb">derrubou<span class="word-label">Verbo ativo</span></div>
+        <div class="word w-obj">a árvore<span class="word-label">OD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PASSIVA ANALÍTICA ==================== -->
+<section id="analitica">
+  <span class="sec-tag reveal" style="background:var(--orange-dim);color:var(--orange);">Voz 2</span>
+  <h2 class="reveal" style="color:var(--orange);">Voz Passiva Analítica</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--orange),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--orange);background:var(--orange-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> A voz passiva analítica é formada pelo verbo auxiliar <strong>SER</strong> (ou "estar", "ficar") + o <strong>particípio</strong> do verbo principal. O sujeito, nessa construção, <em>sofre</em> a ação — é o <strong>sujeito paciente</strong>.</p>
+  </div>
+
+  <div class="formula reveal">
+    <strong>SUJEITO PACIENTE</strong> + <em>SER/ESTAR/FICAR</em> + <em>PARTICÍPIO</em> + (por/pelo + AGENTE DA PASSIVA)
+  </div>
+
+  <p class="reveal">O que era o objeto direto na voz ativa <strong>vira sujeito</strong> na voz passiva analítica. E o que era sujeito pode se tornar o <strong>agente da passiva</strong> (com a preposição "por").</p>
+
+  <!-- TRANSFORMATION VISUAL -->
+  <div class="transform-box reveal">
+    <p class="card-title" style="color:var(--orange);">📊 Veja a transformação acontecer:</p>
+    <div class="transform-steps">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-label" style="color:var(--green);">Voz Ativa</div>
+          <div class="sent-row">
+            <div class="word w-subj">A polícia<span class="word-label">Suj. agente</span></div>
+            <div class="word w-verb">prendeu<span class="word-label">Verbo</span></div>
+            <div class="word w-obj">o ladrão<span class="word-label">OD</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">↓ transformação para passiva analítica</div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-label" style="color:var(--orange);">Voz Passiva Analítica</div>
+          <div class="sent-row">
+            <div class="word w-obj">O ladrão<span class="word-label">Suj. paciente</span></div>
+            <div class="word w-verb">foi preso<span class="word-label">SER + particípio</span></div>
+            <div class="word w-agent">pela polícia<span class="word-label">Agente da passiva</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG: inversão dos papéis -->
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 180" role="img">
+      <title>Inversão de papéis na passiva analítica</title>
+      <desc>Mostra como o objeto direto vira sujeito e o sujeito vira agente da passiva</desc>
+      <defs>
+        <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- ATIVA -->
+      <text x="170" y="24" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#48bb78" letter-spacing="0.1em">ATIVA</text>
+      <rect x="20" y="34" width="120" height="46" rx="8" fill="rgba(72,187,120,0.2)" stroke="rgba(72,187,120,0.5)" stroke-width="1.5"/>
+      <text x="80" y="53" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#68d391">A polícia</text>
+      <text x="80" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#48bb78">Suj. agente</text>
+      <rect x="160" y="44" width="80" height="28" rx="6" fill="rgba(56,178,172,0.15)" stroke="rgba(56,178,172,0.3)" stroke-width="1"/>
+      <text x="200" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#4fd1c5">prendeu</text>
+      <rect x="260" y="34" width="110" height="46" rx="8" fill="rgba(237,137,54,0.2)" stroke="rgba(237,137,54,0.5)" stroke-width="1.5"/>
+      <text x="315" y="53" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#f6ad55">o ladrão</text>
+      <text x="315" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936">OD</text>
+
+      <!-- Setas de transformação -->
+      <path d="M80 80 Q80 130 315 145" fill="none" stroke="#48bb78" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a6)" opacity="0.5"/>
+      <path d="M315 80 Q315 130 80 145" fill="none" stroke="#ed8936" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a6)" opacity="0.5"/>
+      <text x="200" y="115" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="rgba(255,255,255,0.25)">inversão</text>
+
+      <!-- PASSIVA -->
+      <text x="500" y="24" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#ed8936" letter-spacing="0.1em">PASSIVA ANALÍTICA</text>
+      <rect x="370" y="34" width="110" height="46" rx="8" fill="rgba(237,137,54,0.2)" stroke="rgba(237,137,54,0.5)" stroke-width="1.5"/>
+      <text x="425" y="53" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#f6ad55">O ladrão</text>
+      <text x="425" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936">Suj. paciente</text>
+      <rect x="495" y="40" width="80" height="36" rx="6" fill="rgba(56,178,172,0.15)" stroke="rgba(56,178,172,0.3)" stroke-width="1"/>
+      <text x="535" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#4fd1c5">foi</text>
+      <text x="535" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#4fd1c5">preso</text>
+      <rect x="590" y="34" width="80" height="46" rx="8" fill="rgba(159,122,234,0.18)" stroke="rgba(159,122,234,0.5)" stroke-width="1.5"/>
+      <text x="630" y="53" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#b794f4">pela</text>
+      <text x="630" y="68" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#b794f4">polícia</text>
+      <text x="630" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="8" fill="#9f7aea">Ag. passiva</text>
+    </svg>
+  </div>
+
+  <h3 class="reveal">Mais exemplos com análise completa</h3>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 1 — concordância do particípio</p>
+    <div class="sent-row">
+      <div class="word w-obj">As cartas<span class="word-label">Suj. paciente (fem. pl.)</span></div>
+      <div class="word w-verb">foram escritas<span class="word-label">foram + escrit<u>as</u></span></div>
+      <div class="word w-agent">pelo presidente<span class="word-label">Agente da passiva</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">⚠️ O particípio concorda em gênero e número com o sujeito paciente: <em>carta</em> (fem.) → escrit<strong>as</strong>.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 2 — sem agente da passiva</p>
+    <div class="sent-row">
+      <div class="word w-obj">O livro<span class="word-label">Suj. paciente</span></div>
+      <div class="word w-verb">foi publicado<span class="word-label">SER + particípio</span></div>
+      <div class="word w-neu">ontem.<span class="word-label">Adj.adv.</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ O agente da passiva pode ser omitido quando desconhecido ou irrelevante. A frase ainda é passiva analítica.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--orange);">Exemplo 3 — verbo ESTAR</p>
+    <div class="sent-row">
+      <div class="word w-obj">A porta<span class="word-label">Suj. paciente</span></div>
+      <div class="word w-verb">estava aberta<span class="word-label">ESTAR + particípio</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "Estar" e "ficar" também formam a passiva analítica. Aqui o estado resultante da ação fica em evidência.</p>
+  </div>
+</section>
+
+<!-- ==================== PASSIVA SINTÉTICA ==================== -->
+<section id="sintetica">
+  <span class="sec-tag reveal" style="background:var(--red-dim);color:var(--red);">Voz 3</span>
+  <h2 class="reveal" style="color:var(--red);">Voz Passiva Sintética</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--red),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--red);background:var(--red-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> A passiva sintética é formada com um verbo transitivo direto + o pronome <strong>SE</strong> (chamado aqui de <em>partícula apassivadora</em>). O sujeito concorda com o verbo (é o sujeito paciente), mas o agente <strong>não aparece</strong>.</p>
+  </div>
+
+  <div class="formula reveal">
+    <em>VERBO TRANSITIVO DIRETO</em> + <strong>SE</strong> + SUJEITO PACIENTE<br>
+    <span style="color:var(--muted);font-size:0.85rem;">→ O verbo concorda com o sujeito (que vem depois do verbo)</span>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — por que "sintética"?</div>
+    <p>"Sintética" vem do grego <em>synthesis</em> = reunião, condensação. A passiva sintética "condensa" em uma só estrutura compacta (verbo + SE) o que a analítica expressa em três elementos (SER + particípio + agente). É mais curta, por isso "sintética".</p>
+  </div>
+
+  <h3 class="reveal">Como funciona a concordância?</h3>
+  <p class="reveal">Na passiva sintética, o verbo concorda com o sujeito paciente (que normalmente vem depois do verbo). Esse é o ponto mais cobrado em provas!</p>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--red);">Exemplo 1 — sujeito singular</p>
+    <div class="sent-row">
+      <div class="word w-verb">Vende-se<span class="word-label">Verbo (singular)</span></div>
+      <div class="word w-se">↑ SE<span class="word-label">Part. apassiv.</span></div>
+      <div class="word w-obj">casa.<span class="word-label">Suj. paciente (sing.)</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "Casa" é singular → verbo fica no singular: <strong>vende</strong>-se.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--red);">Exemplo 2 — sujeito plural</p>
+    <div class="sent-row">
+      <div class="word w-verb">Vendem-se<span class="word-label">Verbo (plural)</span></div>
+      <div class="word w-se">↑ SE<span class="word-label">Part. apassiv.</span></div>
+      <div class="word w-obj">casas.<span class="word-label">Suj. paciente (plural)</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "Casas" é plural → verbo vai para o plural: <strong>vendem</strong>-se.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--red);">Exemplo 3 — mais exemplos clássicos</p>
+    <div class="sent-row" style="margin-bottom:0.5rem;">
+      <div class="word w-verb">Aluga-se<span class="word-label">Sing.</span></div>
+      <div class="word w-obj">quarto.<span class="word-label">Suj. sing.</span></div>
+    </div>
+    <div class="sent-row" style="margin-bottom:0.5rem;">
+      <div class="word w-verb">Alugam-se<span class="word-label">Plural</span></div>
+      <div class="word w-obj">quartos.<span class="word-label">Suj. plural</span></div>
+    </div>
+    <div class="sent-row">
+      <div class="word w-verb">Fazem-se<span class="word-label">Plural</span></div>
+      <div class="word w-obj">salgados<span class="word-label">Suj. plural</span></div>
+      <div class="word w-neu">aqui.<span class="word-label">Adj.adv.</span></div>
+    </div>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — o erro mais comum nas placas e anúncios!</div>
+    <p>Você já viu plaquinhas como "Vende-se casas" ou "Aluga-se apartamentos"? <strong>Isso está ERRADO</strong> na norma culta! O correto é "Vendem-se casas" e "Alugam-se apartamentos" — o verbo deve concordar com o sujeito paciente no plural.</p>
+    <p style="margin:0;">No Brasil, essa construção errada é tão comum que muitas gramáticas a aceitam informalmente. Mas em redações, provas e concursos, siga a norma culta: <strong>o verbo concorda com o sujeito</strong>.</p>
+  </div>
+</section>
+
+<!-- ==================== AGENTE DA PASSIVA ==================== -->
+<section id="agente">
+  <span class="sec-tag reveal" style="background:var(--purple-dim);color:var(--purple);">Termo Sintático</span>
+  <h2 class="reveal" style="color:var(--purple);">Agente da Passiva</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--purple),transparent);"></div>
+
+  <div class="highlight reveal" style="border-color:var(--purple);background:var(--purple-dim);">
+    <p style="margin:0;"><strong>Definição:</strong> O agente da passiva é o termo que indica <em>quem pratica a ação</em> numa oração em voz passiva analítica. Ele é sempre introduzido por uma preposição — geralmente <strong>por</strong> (pelo, pela, pelos, pelas) e, raramente, <strong>de</strong>.</p>
+  </div>
+
+  <div class="sent-box reveal">
+    <p class="card-title" style="color:var(--purple);">Identificando o agente da passiva</p>
+    <div class="sent-row">
+      <div class="word w-obj">O bolo<span class="word-label">Suj. paciente</span></div>
+      <div class="word w-verb">foi feito<span class="word-label">SER + part.</span></div>
+      <div class="word w-agent">pela minha avó<span class="word-label">Ag. da passiva</span></div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0;">→ "pela minha avó" = "por + a minha avó". A avó é quem praticou a ação de fazer.</p>
+  </div>
+
+  <h3 class="reveal">Preposições que introduzem o agente da passiva</h3>
+  <div class="cmp reveal">
+    <div class="card" style="border-top:3px solid var(--purple);">
+      <div class="card-title" style="color:var(--purple);">✅ Mais comum: POR (pelo/pela…)</div>
+      <div class="sent-box" style="background:var(--bg4);margin-bottom:0.5rem;">
+        <p style="font-size:0.95rem;margin:0;">"A cidade foi destruída <strong style="color:var(--purple);">pelo</strong> incêndio."</p>
+      </div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <p style="font-size:0.95rem;margin:0;">"O relatório foi entregue <strong style="color:var(--purple);">pela</strong> secretária."</p>
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--muted);">
+      <div class="card-title" style="color:var(--muted);">⚡ Menos comum: DE</div>
+      <div class="sent-box" style="background:var(--bg4);margin-bottom:0.5rem;">
+        <p style="font-size:0.95rem;margin:0;">"Ele é amado <strong style="color:var(--purple);">de</strong> todos."</p>
+      </div>
+      <div class="sent-box" style="background:var(--bg4);">
+        <p style="font-size:0.95rem;margin:0;">"A criança era seguida <strong style="color:var(--purple);">de</strong> perto."</p>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Geralmente com verbos de estado ou sentimento.</p>
+    </div>
+  </div>
+
+  <div class="extra reveal">
+    <div class="extra-tag">⚡ Conteúdo Extra — e na passiva SINTÉTICA existe agente da passiva?</div>
+    <p><strong>Não!</strong> A passiva sintética, por definição, não exprime o agente da ação. O "se" justamente apaga o agente. Se você adicionar um agente expresso, a frase se torna ambígua ou agramatical.</p>
+    <div class="cmp" style="margin-top:0.8rem;">
+      <div style="background:var(--green-dim);border:1px solid rgba(72,187,120,0.3);border-radius:10px;padding:1rem;">
+        <p style="font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">✓ Passiva analítica — tem agente</p>
+        <p style="font-size:0.9rem;margin:0;">"O ladrão foi preso <strong>pela polícia.</strong>"<br><span style="color:var(--muted);">Agente da passiva = pela polícia.</span></p>
+      </div>
+      <div style="background:var(--red-dim);border:1px solid rgba(252,92,125,0.3);border-radius:10px;padding:1rem;">
+        <p style="font-size:11px;color:var(--red);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">✗ Passiva sintética — sem agente</p>
+        <p style="font-size:0.9rem;margin:0;">"Prendeu-se o ladrão."<br><span style="color:var(--muted);">Sem agente expresso. O "se" o apaga.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRANSFORMAÇÃO INTERATIVA ==================== -->
+<section id="transformacao">
+  <span class="sec-tag reveal" style="background:var(--teal-dim);color:var(--teal);">Prática Essencial</span>
+  <h2 class="reveal" style="color:var(--teal);">Como transformar: Ativa ↔ Passiva</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--teal),transparent);"></div>
+
+  <p class="reveal">Saber transformar uma oração ativa em passiva (e vice-versa) é fundamental para provas. Veja o passo a passo visual:</p>
+
+  <!-- Passagem de ativa para passiva analítica -->
+  <div class="transform-box reveal">
+    <p class="card-title" style="color:var(--green);font-size:12px;">ATIVA → PASSIVA ANALÍTICA: passo a passo</p>
+    <div class="sent-box" style="background:var(--bg2);margin-bottom:1.5rem;">
+      <p style="font-size:11px;color:var(--green);text-transform:uppercase;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;">Frase original (ativa)</p>
+      <div class="sent-row">
+        <div class="word w-subj">Os cientistas<span class="word-label">① Sujeito</span></div>
+        <div class="word w-verb">descobriram<span class="word-label">② Verbo</span></div>
+        <div class="word w-obj">a vacina<span class="word-label">③ OD</span></div>
+      </div>
+    </div>
+
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--orange-dim);border-color:var(--orange);color:var(--orange);">1</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--orange);">O objeto direto vira sujeito paciente</div>
+        <div class="step-content">"a vacina" → <strong style="color:var(--orange);">A vacina</strong> (agora é o sujeito)</div>
+      </div>
+    </div>
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--teal-dim);border-color:var(--teal);color:var(--teal);">2</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--teal);">O verbo vira: SER (no mesmo tempo) + particípio</div>
+        <div class="step-content">"descobriram" (pretérito perfeito) → <strong style="color:var(--teal);">foi descoberta</strong> (SER no pretérito + part.)</div>
+      </div>
+    </div>
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--purple-dim);border-color:var(--purple);color:var(--purple);">3</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--purple);">O sujeito vira agente da passiva (por/pelo/pela…)</div>
+        <div class="step-content">"os cientistas" → <strong style="color:var(--purple);">pelos cientistas</strong></div>
+      </div>
+    </div>
+
+    <div class="sent-box" style="background:var(--bg2);margin-top:1rem;">
+      <p style="font-size:11px;color:var(--orange);text-transform:uppercase;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;">Resultado (passiva analítica)</p>
+      <div class="sent-row">
+        <div class="word w-obj">A vacina<span class="word-label">Suj. paciente</span></div>
+        <div class="word w-verb">foi descoberta<span class="word-label">SER + part.</span></div>
+        <div class="word w-agent">pelos cientistas<span class="word-label">Ag. passiva</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passagem para passiva sintética -->
+  <div class="transform-box reveal">
+    <p class="card-title" style="color:var(--red);font-size:12px;">ATIVA → PASSIVA SINTÉTICA: passo a passo</p>
+    <div class="sent-box" style="background:var(--bg2);margin-bottom:1.5rem;">
+      <p style="font-size:11px;color:var(--green);text-transform:uppercase;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;">Frase original (ativa)</p>
+      <div class="sent-row">
+        <div class="word w-subj">Alguém<span class="word-label">Sujeito</span></div>
+        <div class="word w-verb">vende<span class="word-label">Verbo</span></div>
+        <div class="word w-obj">apartamentos<span class="word-label">OD (plural)</span></div>
+      </div>
+    </div>
+
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--red-dim);border-color:var(--red);color:var(--red);">1</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--red);">Apague o sujeito (ou torne-o implícito)</div>
+        <div class="step-content">O agente desaparece na passiva sintética.</div>
+      </div>
+    </div>
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--red-dim);border-color:var(--red);color:var(--red);">2</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--red);">Adicione SE após o verbo</div>
+        <div class="step-content">"vende" → vende<strong>-se</strong></div>
+      </div>
+    </div>
+    <div class="step-row" style="margin-bottom:0.8rem;">
+      <div class="step-num" style="background:var(--red-dim);border-color:var(--red);color:var(--red);">3</div>
+      <div class="step-body">
+        <div class="step-label" style="color:var(--red);">O OD vira sujeito — concorde o verbo com ele</div>
+        <div class="step-content">"apartamentos" é plural → verbo vai para plural → <strong>vendem-se</strong></div>
+      </div>
+    </div>
+
+    <div class="sent-box" style="background:var(--bg2);margin-top:1rem;">
+      <p style="font-size:11px;color:var(--red);text-transform:uppercase;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;">Resultado (passiva sintética)</p>
+      <div class="sent-row">
+        <div class="word w-verb">Vendem<span class="word-label">Verbo (plural)</span></div>
+        <div class="word w-se">-se<span class="word-label">Part. apassiv.</span></div>
+        <div class="word w-obj">apartamentos.<span class="word-label">Suj. paciente</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARAÇÃO FINAL: 3 vozes lado a lado -->
+  <h3 class="reveal">As três vozes lado a lado — visão comparativa</h3>
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 270" role="img">
+      <title>Comparação entre voz ativa, passiva analítica e passiva sintética</title>
+      <desc>Três colunas mostrando a mesma ideia expressa nas três vozes verbais</desc>
+      <!-- Ativa -->
+      <rect x="10" y="20" width="210" height="220" rx="12" fill="rgba(72,187,120,0.06)" stroke="rgba(72,187,120,0.3)" stroke-width="1"/>
+      <rect x="10" y="20" width="210" height="34" rx="12" fill="rgba(72,187,120,0.2)" stroke="none"/>
+      <text x="115" y="42" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#48bb78" letter-spacing="0.06em">VOZ ATIVA</text>
+      <!-- elements -->
+      <rect x="26" y="68" width="178" height="36" rx="8" fill="rgba(72,187,120,0.2)" stroke="rgba(72,187,120,0.4)" stroke-width="1"/>
+      <text x="115" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#68d391">O vento</text>
+      <text x="115" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#48bb78">SUJEITO AGENTE</text>
+      <rect x="26" y="116" width="178" height="28" rx="6" fill="rgba(56,178,172,0.12)" stroke="rgba(56,178,172,0.3)" stroke-width="1"/>
+      <text x="115" y="134" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#4fd1c5">derrubou</text>
+      <rect x="26" y="156" width="178" height="36" rx="8" fill="rgba(237,137,54,0.18)" stroke="rgba(237,137,54,0.4)" stroke-width="1"/>
+      <text x="115" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#f6ad55">a árvore</text>
+      <text x="115" y="184" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936">OBJETO DIRETO</text>
+      <text x="115" y="222" font-family="-apple-system,sans-serif" font-size="9" fill="#48bb78" text-anchor="middle" font-style="italic">"O vento derrubou a árvore."</text>
+
+      <!-- Passiva Analítica -->
+      <rect x="235" y="20" width="210" height="220" rx="12" fill="rgba(237,137,54,0.05)" stroke="rgba(237,137,54,0.3)" stroke-width="1"/>
+      <rect x="235" y="20" width="210" height="34" rx="12" fill="rgba(237,137,54,0.2)" stroke="none"/>
+      <text x="340" y="38" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#ed8936" letter-spacing="0.04em">PASSIVA ANALÍTICA</text>
+      <rect x="251" y="68" width="178" height="36" rx="8" fill="rgba(237,137,54,0.18)" stroke="rgba(237,137,54,0.4)" stroke-width="1"/>
+      <text x="340" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#f6ad55">A árvore</text>
+      <text x="340" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936">SUJEITO PACIENTE</text>
+      <rect x="251" y="116" width="178" height="28" rx="6" fill="rgba(56,178,172,0.12)" stroke="rgba(56,178,172,0.3)" stroke-width="1"/>
+      <text x="340" y="134" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#4fd1c5">foi derrubada</text>
+      <rect x="251" y="156" width="178" height="36" rx="8" fill="rgba(159,122,234,0.18)" stroke="rgba(159,122,234,0.4)" stroke-width="1"/>
+      <text x="340" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#b794f4">pelo vento</text>
+      <text x="340" y="184" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#9f7aea">AGENTE DA PASSIVA</text>
+      <text x="340" y="222" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936" text-anchor="middle" font-style="italic">"A árvore foi derrubada pelo vento."</text>
+
+      <!-- Passiva Sintética -->
+      <rect x="460" y="20" width="210" height="220" rx="12" fill="rgba(252,92,125,0.05)" stroke="rgba(252,92,125,0.3)" stroke-width="1"/>
+      <rect x="460" y="20" width="210" height="34" rx="12" fill="rgba(252,92,125,0.2)" stroke="none"/>
+      <text x="565" y="38" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#fc5c7d" letter-spacing="0.04em">PASSIVA SINTÉTICA</text>
+      <rect x="476" y="68" width="178" height="36" rx="8" fill="rgba(252,92,125,0.15)" stroke="rgba(252,92,125,0.4)" stroke-width="1"/>
+      <text x="565" y="82" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#fc8fa3">Derrubou-se</text>
+      <text x="565" y="96" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#fc5c7d">VERBO + SE</text>
+      <rect x="476" y="116" width="178" height="36" rx="8" fill="rgba(237,137,54,0.18)" stroke="rgba(237,137,54,0.4)" stroke-width="1"/>
+      <text x="565" y="130" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#f6ad55">a árvore</text>
+      <text x="565" y="146" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#ed8936">SUJEITO PACIENTE</text>
+      <rect x="476" y="164" width="178" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="565" y="182" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="rgba(255,255,255,0.2)">(sem agente)</text>
+      <text x="565" y="222" font-family="-apple-system,sans-serif" font-size="9" fill="#fc5c7d" text-anchor="middle" font-style="italic">"Derrubou-se a árvore."</text>
+    </svg>
+  </div>
+
+  <!-- Tabela de diferenças -->
+  <h3 class="reveal">Diferenças fundamentais entre as duas passivas</h3>
+  <div class="svg-wrap reveal">
+    <svg width="100%" viewBox="0 0 680 220" role="img">
+      <title>Diferenças entre passiva analítica e sintética</title>
+      <desc>Tabela comparativa entre passiva analítica e passiva sintética</desc>
+      <!-- header -->
+      <rect x="10" y="10" width="660" height="32" rx="8" fill="rgba(255,255,255,0.06)" stroke="none"/>
+      <text x="200" y="30" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#8890a8">ASPECTO</text>
+      <text x="420" y="30" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#ed8936">PASSIVA ANALÍTICA</text>
+      <text x="590" y="30" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#fc5c7d">PASSIVA SINTÉTICA</text>
+      <!-- rows -->
+      <rect x="10" y="48" width="660" height="36" rx="4" fill="rgba(255,255,255,0.02)"/>
+      <text x="200" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Estrutura</text>
+      <text x="420" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#f6ad55">SER/ESTAR + particípio</text>
+      <text x="590" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#fc8fa3">Verbo + SE</text>
+
+      <rect x="10" y="88" width="660" height="36" rx="4" fill="rgba(255,255,255,0.04)"/>
+      <text x="200" y="110" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Agente da passiva</text>
+      <text x="420" y="110" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#48bb78">Pode aparecer (por/de)</text>
+      <text x="590" y="110" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#fc5c7d">Nunca aparece</text>
+
+      <rect x="10" y="128" width="660" height="36" rx="4" fill="rgba(255,255,255,0.02)"/>
+      <text x="200" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Concordância</text>
+      <text x="420" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#f6ad55">Particípio concorda c/ suj. paciente</text>
+      <text x="590" y="150" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#fc8fa3">Verbo concorda c/ suj. paciente</text>
+
+      <rect x="10" y="168" width="660" height="36" rx="4" fill="rgba(255,255,255,0.04)"/>
+      <text x="200" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#8890a8">Exemplo</text>
+      <text x="420" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#f6ad55" font-style="italic">"A carta foi escrita por ele."</text>
+      <text x="590" y="190" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#fc8fa3" font-style="italic">"Escreveu-se a carta."</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== EXERCÍCIOS ==================== -->
+<section id="exercicios">
+  <span class="sec-tag reveal" style="background:var(--blue-dim);color:var(--blue-light);">Fixação</span>
+  <h2 class="reveal">Exercícios Resolvidos + Para Praticar</h2>
+  <div class="sec-line reveal" style="background:linear-gradient(90deg,var(--blue),transparent);"></div>
+
+  <h3 class="reveal">Exemplos resolvidos</h3>
+
+  <div class="card reveal" style="border-left:3px solid var(--green);">
+    <div class="card-title" style="color:var(--green);">Questão 1 — Identifique o tipo de sujeito</div>
+    <p>Frases: A) "Os pássaros cantam." B) "Choveu muito hoje." C) "Trouxemos o bolo." D) "Vendeu-se o apartamento." E) "Paulo e Ana saíram."</p>
+    <p><strong>Gabarito:</strong></p>
+    <p>A) Sujeito simples — núcleo: <em>pássaros</em>.<br>
+    B) Oração sem sujeito — verbo impessoal de fenômeno da natureza.<br>
+    C) Sujeito oculto = <em>nós</em> (terminação do verbo).<br>
+    D) Este é um caso especial: há sujeito paciente = <em>o apartamento</em> (passiva sintética).<br>
+    E) Sujeito composto — núcleos: <em>Paulo</em> e <em>Ana</em>.</p>
+  </div>
+
+  <div class="card reveal" style="border-left:3px solid var(--orange);">
+    <div class="card-title" style="color:var(--orange);">Questão 2 — Transforme para passiva analítica</div>
+    <p>Frase ativa: "A professora corrigiu as provas."</p>
+    <p><strong>Gabarito:</strong></p>
+    <p>① OD → sujeito paciente: "as provas"<br>
+    ② Verbo: "corrigiu" (pret. perfeito) → "foram corrigidas" (SER no pret. perf. + particípio: corrig<strong>idas</strong> — concorda com "provas": fem. pl.)<br>
+    ③ Sujeito → agente: "pela professora"</p>
+    <div class="sent-box" style="background:var(--bg3);">
+      <div class="sent-row">
+        <div class="word w-obj">As provas<span class="word-label">Suj. paciente</span></div>
+        <div class="word w-verb">foram corrigidas<span class="word-label">SER + part.</span></div>
+        <div class="word w-agent">pela professora.<span class="word-label">Ag. passiva</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="border-left:3px solid var(--red);">
+    <div class="card-title" style="color:var(--red);">Questão 3 — Identifique a função do SE</div>
+    <p>A) "Alugam-se quartos." B) "Precisa-se de ajuda." C) "Ele se olhou no espelho."</p>
+    <p><strong>Gabarito:</strong></p>
+    <p>A) <span class="badge" style="background:var(--red-dim);color:var(--red);">Partícula apassivadora</span> — VTD + SE. Sujeito paciente: <em>quartos</em>. Verbo concorda com "quartos" (plural). Passiva sintética.<br>
+    B) <span class="badge" style="background:var(--purple-dim);color:var(--purple);">Índice de indeterminação</span> — "precisa" é VTI (precisa <em>de</em>). Sujeito indeterminado.<br>
+    C) <span class="badge" style="background:var(--green-dim);color:var(--green);">Pronome reflexivo</span> — a ação recai sobre o próprio sujeito.</p>
+  </div>
+
+  <!-- Quiz para o aluno praticar -->
+  <div class="quiz reveal">
+    <h4>🎯 Para você praticar — responda mentalmente</h4>
+    <div class="q-item"><em>1.</em> Transforme para passiva analítica: <strong>"Os engenheiros construíram a ponte."</strong></div>
+    <div class="q-item"><em>2.</em> Qual o tipo de sujeito em <strong>"Há muitos problemas aqui"</strong>? E em <strong>"Aqui se vive bem"</strong>?</div>
+    <div class="q-item"><em>3.</em> "Vendem-se apartamentos" está correto ou deveria ser "Vende-se apartamentos"? Por quê?</div>
+    <div class="q-item"><em>4.</em> Identifique o agente da passiva: <strong>"O projeto foi aprovado pelo diretor."</strong></div>
+    <div class="q-item"><em>5.</em> Transforme para passiva sintética: <strong>"Alguém abriu as janelas."</strong></div>
+    <div class="q-item"><em>6.</em> Em <strong>"Comeram toda a pizza"</strong>, qual o tipo de sujeito? Justifique.</div>
+    <div class="q-item"><em>7.</em> Por que "Ele se machucou" NÃO é passiva sintética, mesmo tendo "se"?</div>
+  </div>
+
+  <!-- RESUMÃO FINAL -->
+  <div class="card reveal" style="margin-top:2rem;border:1px solid var(--border2);background:var(--bg3);">
+    <div class="card-title" style="color:var(--blue-light);">📋 Mapa mental — tudo em um lugar só</div>
+    <div class="three" style="margin-top:0.5rem;">
+      <div>
+        <p style="font-size:11px;font-weight:700;color:var(--blue-light);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Tipos de sujeito</p>
+        <p style="font-size:0.85rem;line-height:1.9;color:var(--muted);">
+          <span style="color:var(--blue-light);">■</span> Simples — 1 núcleo<br>
+          <span style="color:var(--green);">■</span> Composto — 2+ núcleos<br>
+          <span style="color:var(--orange);">■</span> Oculto — subentendido<br>
+          <span style="color:var(--purple);">■</span> Indeterminado — vago<br>
+          <span style="color:var(--red);">■</span> Inexistente — impessoal
+        </p>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Vozes verbais</p>
+        <p style="font-size:0.85rem;line-height:1.9;color:var(--muted);">
+          <span style="color:var(--green);">■</span> Ativa: suj. agente<br>
+          <span style="color:var(--orange);">■</span> Passiva analítica:<br>
+          &nbsp;&nbsp;SER + particípio<br>
+          <span style="color:var(--red);">■</span> Passiva sintética:<br>
+          &nbsp;&nbsp;Verbo + SE
+        </p>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Agente da passiva</p>
+        <p style="font-size:0.85rem;line-height:1.9;color:var(--muted);">
+          Só existe na <span style="color:var(--orange);">analítica</span><br>
+          Introduzido por:<br>
+          <span style="color:var(--purple);">por / pelo / pela / de</span><br>
+          Indica quem praticou<br>
+          a ação na passiva
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:0.5rem;">Aula completa de <strong>Tipos de Sujeito, Voz Verbal e Agente da Passiva</strong> — 2º Ano do Ensino Médio</p>
+  <p>Conteúdo extra marcado com ⚡ foi adicionado para melhor compreensão — não consta nos tópicos originais solicitados.</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
